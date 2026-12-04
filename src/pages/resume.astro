@@ -1,158 +1,512 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ResumeSection from "../components/ResumeSection.astro";
 
-const resumeData = {
-  experience: [
-    {
-      title: "Senior AI Engineer",
-      subtitle: "Nous Research",
-      dateRange: "2024 — Present",
-      description: "Building and maintaining Hermes Agent, an intelligent AI assistant with tool-use, skills, and multi-agent orchestration capabilities.",
-      details: [
-        "Architected the agent runtime with support for dynamic tool loading and skill-based workflows",
-        "Implemented multi-provider LLM routing with fallback and retry logic",
-        "Designed the skills system for reusable, composable procedural knowledge",
-        "Built automated evaluation pipelines for measuring agent performance",
-      ],
-    },
-    {
-      title: "AI Engineer",
-      subtitle: "Previous Company",
-      dateRange: "2022 — 2024",
-      description: "Led the development of production LLM inference pipelines and AI-powered products.",
-      details: [
-        "Deployed and scaled vLLM inference servers serving millions of requests per day",
-        "Built RAG pipelines using vector databases and embedding models",
-        "Developed internal tools for prompt engineering and model evaluation",
-        "Reduced inference latency by 60% through optimized batching and quantization",
-      ],
-    },
-    {
-      title: "Software Engineer",
-      subtitle: "Earlier Company",
-      dateRange: "2020 — 2022",
-      description: "Full-stack development with a focus on backend systems and data pipelines.",
-      details: [
-        "Designed and implemented microservices architecture on Kubernetes",
-        "Built real-time data processing pipelines with Kafka and Flink",
-        "Migrated legacy monolith to modular service-oriented architecture",
-      ],
-    },
-  ],
-  skills: [
-    "Python",
-    "TypeScript",
-    "Rust",
-    "React",
-    "Astro",
-    "Tailwind CSS",
-    "PostgreSQL",
-    "Redis",
-    "Kafka",
-    "Docker",
-    "Kubernetes",
-    "Terraform",
-    "AWS",
-    "GCP",
-    "GitHub Actions",
-    "LLM Fine-tuning",
-    "RAG",
-    "vLLM",
-    "LangChain",
-    "Hugging Face",
-  ],
-  certifications: [
-    { name: "AWS Solutions Architect — Professional", issuer: "Amazon Web Services", date: "2023" },
-    { name: "Google Cloud Professional Data Engineer", issuer: "Google Cloud", date: "2022" },
-    { name: "Kubernetes Administrator (CKA)", issuer: "CNCF", date: "2022" },
-  ],
-  education: [
-    {
-      degree: "B.S. Computer Science",
-      school: "University of Technology",
-      dateRange: "2016 — 2020",
-      details: [
-        "Focus on machine learning and distributed systems",
-        "Dean's List, Graduated with honors",
-      ],
-    },
-  ],
-};
+interface ProjectLink {
+  title: string;
+  description: string;
+  tags: string[];
+  url: string;
+}
+
+interface Role {
+  title: string;
+  company: string;
+  location: string;
+  dateRange: string;
+  summary: string;
+  bullets: string[];
+  projects: ProjectLink[];
+}
+
+const roles: Role[] = [
+  {
+    title: "Principal Data & AI Architect",
+    company: "Salesforce",
+    location: "Chicago, IL",
+    dateRange: "07/25 — Current",
+    summary: "Directly influenced over $13.8M in new business in 2025 by translating Salesforce Agentforce/AI, Data 360, and adjacent technologies into validated solutions across 20+ enterprise accounts.",
+    bullets: [
+      "Built Agentforce prototypes and POCs integrating LWCs, Apex, custom web apps, and external channels; incorporated vector databases, RAG pipelines, MCP integration, and multimodal AI workflows.",
+      "Developed reusable field assets including packaged solution kits, industry demos, and architectural reference patterns for Dreamforce, TDX, and Gartner IT Symposium.",
+      "Served as field SME and Voice-of-the-Customer to Data 360 and Agentforce product leadership, translating adoption blockers and emerging customer use cases into roadmap input.",
+    ],
+    projects: [
+      { title: "Agentforce & Data 360 Architecture Patterns", description: "Reusable enterprise patterns for agentic AI, data grounding, MCP, and composable Salesforce solutions.", tags: ["Agentforce", "Data 360"], url: "/projects/agentforce-data-360-patterns" },
+      { title: "Hermes Agent Prototypes", description: "A living set of prototypes exploring tool use, skills, multi-agent orchestration, and external-channel integrations.", tags: ["AI", "MCP"], url: "/projects/hermes-agent" },
+    ],
+  },
+  {
+    title: "Principal Technical Architect",
+    company: "Salesforce",
+    location: "Chicago, IL",
+    dateRange: "11/23 — 07/25",
+    summary: "Partnered with account teams to align customer technical requirements, data strategy, and systems architecture to Salesforce solutions, resulting in $7.5M business contribution in 2024.",
+    bullets: [
+      "Built innovative prototypes using Salesforce Data Cloud, Agentforce, Databricks, Snowflake, AWS, and other technology platforms to demonstrate valuable business outcomes.",
+      "Implemented webhooks, automations, and Python scripts to automate data generation, validation, and ingestion for event-based architecture demonstrations.",
+      "Delivered expert-level presentations of Salesforce Data and AI innovations to customer stakeholders, including CIO, CTO, and VP of IT audiences.",
+    ],
+    projects: [
+      { title: "Event-Driven Data Demonstrator", description: "Prototype patterns showing how webhooks and automation move validated business events into a connected data architecture.", tags: ["Data Cloud", "Webhooks"], url: "/projects/event-driven-data" },
+      { title: "Enterprise Data Platform POCs", description: "Cross-cloud prototypes connecting Salesforce with Databricks, Snowflake, and AWS to make technical value tangible.", tags: ["Data", "Cloud"], url: "/projects/enterprise-data-pocs" },
+    ],
+  },
+  {
+    title: "Principal Solutions Engineer — Marketing Cloud",
+    company: "Salesforce",
+    location: "Chicago, IL",
+    dateRange: "01/19 — 11/23",
+    summary: "Designed innovative solutions that generated business impact for enterprise clients in the manufacturing, automotive, and energy segments.",
+    bullets: [
+      "Technical contributions directly impacted over $2.8M and $1.2M in new business in 2021 and 2022, respectively.",
+      "Delivered customized, persona-driven demonstrations and technical presentations of the Salesforce technology stack.",
+      "Led a competitive intelligence project team within Salesforce’s Pillar Owner Program, liaising between solutions, product management, and product marketing.",
+    ],
+    projects: [
+      { title: "Industry Marketing Cloud Solution Kits", description: "Persona-driven demo experiences and reusable architecture assets for complex enterprise buying journeys.", tags: ["Marketing Cloud", "Industries"], url: "/projects/marketing-cloud-solution-kits" },
+    ],
+  },
+  {
+    title: "Global Demand Generation and Insights Manager",
+    company: "Michelin North America",
+    location: "Greenville, SC",
+    dateRange: "07/18 — 01/19",
+    summary: "Designed and deployed data-driven programs using first-, second-, and third-party audience data to deliver targeted omni-channel campaigns.",
+    bullets: [
+      "Structured the data ecosystem to measure digital journey effectiveness for lead generation and conversion.",
+      "Tracked ROI, ROAS, cost per lead, conversion rate, and engagement rate across campaign programs.",
+    ],
+    projects: [
+      { title: "Omni-Channel Audience Activation", description: "A measurement-led campaign architecture connecting audience data, activation, and conversion outcomes.", tags: ["Marketing", "Analytics"], url: "/projects/audience-activation" },
+    ],
+  },
+  {
+    title: "Digital Communications and Social Media Manager",
+    company: "Michelin North America — BFGoodrich Tires",
+    location: "Greenville, SC",
+    dateRange: "11/16 — 07/18",
+    summary: "Managed omni-channel communications strategy across social, web, display, SEO, paid search, email, and influencer channels.",
+    bullets: [
+      "Planned 1:1 marketing automation programs focused on consumer advocacy and conversion, maintaining 30%+ average engagement.",
+      "Managed agency work that resulted in 42% annual audience growth and a targeted goal of 40 million engagements in 2017.",
+      "Owned Google Analytics, Data Studio, AdWords, and Facebook Business Manager platforms used to measure campaign efficiency.",
+    ],
+    projects: [
+      { title: "BFGoodrich Digital Growth Program", description: "An integrated digital communications program spanning content, paid media, social, SEO, and marketing automation.", tags: ["Digital", "Growth"], url: "/projects/bfgoodrich-digital-growth" },
+    ],
+  },
+  {
+    title: "Global Leadership Program",
+    company: "Michelin North America",
+    location: "Greenville, SC",
+    dateRange: "06/15 — 11/16",
+    summary: "Evaluated grassroots marketing strategy, developed user personas, and supported CRM and customer-portal initiatives.",
+    bullets: [
+      "Developed user personas and requirements for a CRM system and customer portal built on Salesforce Communities Cloud, improving NPS approximately 16 points.",
+      "Managed a $1.1M Salesforce Marketing Cloud implementation for Michelin and BFGoodrich Tires in Q3–Q4 2016.",
+    ],
+    projects: [
+      { title: "Customer Portal & CRM Launch", description: "Persona-led requirements and implementation support for a customer portal and CRM experience.", tags: ["CRM", "Experience Cloud"], url: "/projects/customer-portal-crm" },
+    ],
+  },
+];
+
+const skills = ["Agentforce", "Data 360", "Salesforce Platform", "Marketing Cloud", "MCP", "RAG", "AWS", "Google Cloud", "Databricks", "Snowflake", "Python", "Apex", "LWC", "Webhooks", "Analytics", "Solution Architecture"];
+const certifications = ["Salesforce Administrator", "Advanced Administrator", "Platform App Builder", "Service Cloud Consultant", "Experience Cloud Consultant", "Data Cloud Consultant", "AI Specialist", "Marketing Cloud Email Specialist", "Marketing Cloud Consultant", "Marketing Cloud Administrator", "Marketing Cloud Developer", "Personalization Accredited Professional", "Account Engagement Email Specialist", "Account Engagement Consultant", "AWS Certified Cloud Practitioner", "Google Cloud Associate Cloud Engineer"];
 ---
 
-<BaseLayout title="Resume — Scott Robbins" description="Professional experience, skills, and education of Scott Robbins.">
-  <section class="section">
-    <div class="mx-auto max-w-3xl">
-      <!-- Header -->
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 class="font-display text-3xl font-bold text-[var(--color-text)] sm:text-4xl">
-            Resume
-          </h1>
-          <p class="mt-2 text-[var(--color-text-muted)]">
-            Scott Robbins — AI Engineer &amp; Builder
-          </p>
+<BaseLayout title="Resume — Scott Robbins" description="Professional experience, architecture specialties, certifications, and education of Scott Robbins.">
+  <section class="resume-page">
+    <div class="resume-shell">
+
+      <!-- ═══ Hero ═══ -->
+      <header class="resume-hero" data-reveal>
+        <div class="hero-inner">
+          <p class="eyebrow">Career / 2009 — present</p>
+          <h1>Scott D. Robbins</h1>
+          <p class="resume-lede">Principal Data &amp; AI Architect translating complex platforms into practical outcomes.</p>
+          <div class="resume-contact" aria-label="Contact details">
+            <span>Michigan, USA</span><span aria-hidden="true" class="dot">·</span>
+            <a href="mailto:sdrobbins15@gmail.com">sdrobbins15@gmail.com</a>
+            <span aria-hidden="true" class="dot">·</span>
+            <a href="https://www.linkedin.com/in/scottdrobbins">LinkedIn</a>
+          </div>
         </div>
-
-        <!-- Download PDF button -->
-        <a
-          href="/resume.pdf"
-          download
-          class="inline-flex items-center gap-2 rounded-lg bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-        >
-          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-          </svg>
-          Download PDF
+        <a href="/resume.pdf" download class="resume-download" aria-label="Download Scott Robbins resume as PDF">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 21h16" /></svg>
+          Download Resume
         </a>
+      </header>
+
+      <!-- ═══ Main grid ═══ -->
+      <div class="resume-grid">
+        <main>
+          <section aria-labelledby="experience-heading" data-reveal>
+            <div class="section-heading">
+              <p class="eyebrow">Selected experience</p>
+              <h2 id="experience-heading">A career built around useful complexity.</h2>
+            </div>
+
+            <div class="timeline" id="timeline">
+              <div class="timeline-line" aria-hidden="true"></div>
+              {roles.map((role, index) => (
+                <article class="role-card" id={`role-${index + 1}`} data-reveal>
+                  <div class="timeline-marker" aria-hidden="true">{String(index + 1).padStart(2, "0")}</div>
+                  <div class="role-content">
+                    <div class="role-topline">
+                      <div>
+                        <h3>{role.title}</h3>
+                        <p class="company">{role.company} <span class="dot" aria-hidden="true">·</span> {role.location}</p>
+                      </div>
+                      <time>{role.dateRange}</time>
+                    </div>
+                    <p class="role-summary">{role.summary}</p>
+                    <ul class="role-bullets">
+                      {role.bullets.map((bullet) => <li>{bullet}</li>)}
+                    </ul>
+
+                    <details class="featured-projects">
+                      <summary>
+                        <span class="fp-label">Featured Projects</span>
+                        <span class="summary-hint">{role.projects.length} planned link{role.projects.length === 1 ? "" : "s"} <span aria-hidden="true">↗</span></span>
+                      </summary>
+                      <div class="project-grid">
+                        {role.projects.map((project) => (
+                          <a class="project-tile" href={project.url} aria-label={`${project.title} project page`}>
+                            <div class="tile-glow" aria-hidden="true"></div>
+                            <span class="project-status">Planned project page</span>
+                            <h4>{project.title}</h4>
+                            <p>{project.description}</p>
+                            <span class="project-tags">{project.tags.join("  ·  ")}</span>
+                            <span class="project-arrow" aria-hidden="true">↗</span>
+                          </a>
+                        ))}
+                      </div>
+                    </details>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        </main>
+
+        <!-- ═══ Sidebar ═══ -->
+        <aside class="resume-aside">
+          <section class="aside-block" aria-labelledby="skills-heading" data-reveal>
+            <p class="eyebrow">Toolkit</p>
+            <h2 id="skills-heading">Core capabilities</h2>
+            <label class="skill-search">
+              <span class="sr-only">Filter skills</span>
+              <input id="skill-filter" type="search" placeholder="Filter skills…" />
+            </label>
+            <div class="skill-list" id="skill-list">
+              {skills.map((skill) => <span class="skill-pill" data-skill={skill.toLowerCase()}>{skill}</span>)}
+            </div>
+            <p id="skill-empty" class="skill-empty" hidden>No matching skills.</p>
+          </section>
+
+          <section class="aside-block" aria-labelledby="certifications-heading" data-reveal>
+            <p class="eyebrow">Credentials</p>
+            <h2 id="certifications-heading">Certifications</h2>
+            <ul class="cert-list">
+              {certifications.map((cert) => <li>{cert}</li>)}
+            </ul>
+          </section>
+
+          <section class="aside-block" data-reveal>
+            <p class="eyebrow">Education</p>
+            <h2>Penn State + Michigan</h2>
+            <p class="aside-copy"><strong>MBA</strong><br />Smeal College of Business · 2013–2015</p>
+            <p class="aside-copy"><strong>BA, Psychology</strong><br />Minor in Scandinavian Studies · 2009–2013</p>
+          </section>
+        </aside>
       </div>
 
-      <div class="mt-12 space-y-12">
-        <!-- Experience -->
-        <ResumeSection title="Experience" items={resumeData.experience} />
-
-        <!-- Skills -->
-        <section class="space-y-4">
-          <h2 class="font-display text-2xl font-bold text-[var(--color-text)]">
-            Skills
-          </h2>
-          <div class="flex flex-wrap gap-2">
-            {resumeData.skills.map((skill) => (
-              <span class="rounded-md bg-[var(--color-surface-alt)] px-3 py-1.5 text-sm font-medium text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-accent-subtle)] hover:text-[var(--color-accent)]">
-                {skill}
-              </span>
-            ))}
+      <!-- ═══ Contact CTA ═══ -->
+      <section class="resume-cta" aria-labelledby="contact-cta-heading" data-reveal>
+        <div class="cta-panel">
+          <div>
+            <p class="eyebrow cta-eyebrow">Let's talk</p>
+            <h2 id="contact-cta-heading">Have a complicated problem worth solving?</h2>
           </div>
-        </section>
-
-        <!-- Certifications -->
-        <section class="space-y-4">
-          <h2 class="font-display text-2xl font-bold text-[var(--color-text)]">
-            Certifications
-          </h2>
-          <div class="space-y-4">
-            {resumeData.certifications.map((cert) => (
-              <div class="border-l-2 border-[var(--color-accent-subtle)] pl-4 transition-colors hover:border-[var(--color-accent)]">
-                <h3 class="font-display text-lg font-semibold text-[var(--color-text)]">
-                  {cert.name}
-                </h3>
-                <p class="mt-0.5 text-sm font-medium text-[var(--color-accent)]">
-                  {cert.issuer}
-                </p>
-                {cert.date && (
-                  <p class="mt-1 text-xs text-[var(--color-text-dim)]">
-                    {cert.date}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <!-- Education -->
-        <ResumeSection title="Education" items={resumeData.education} />
-      </div>
+          <a href="/contact" class="cta-button">Contact Scott <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
     </div>
+
+    <!-- Floating back-to-top -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0-6 6m6-6 6 6" /></svg>
+    </button>
   </section>
 </BaseLayout>
+
+<style>
+  /* ─── Page shell ─── */
+  .resume-page { padding-top: 2rem; padding-bottom: 4rem; }
+  .resume-shell { max-width: 1160px; margin-inline: auto; padding-inline: 20px; }
+
+  /* ─── Reusable bits ─── */
+  .eyebrow { margin: 0 0 .7rem; color: var(--vx-blue); font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  .dot { color: var(--vx-muted); padding-inline: .25rem; }
+
+  /* ─── Hero ─── */
+  .resume-hero {
+    position: relative;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 2rem; padding: 3rem 0 4.5rem;
+    border-bottom: 1px solid var(--vx-border);
+    overflow: hidden;
+  }
+  .resume-hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      radial-gradient(circle at 78% 20%, rgba(62,140,255,.10), transparent 40%),
+      radial-gradient(circle at 15% 90%, rgba(98,102,243,.06), transparent 35%);
+  }
+  .resume-hero h1 {
+    margin: 0; color: var(--vx-navy); font-family: var(--font-display);
+    font-size: clamp(2.7rem, 7vw, 5.8rem); font-weight: 600;
+    letter-spacing: -.05em; line-height: .95;
+  }
+  .resume-lede { max-width: 34rem; margin: 1.35rem 0 1rem; color: var(--vx-text); font-size: 1.15rem; line-height: 1.55; }
+  .resume-contact { display: flex; flex-wrap: wrap; gap: .15rem; color: var(--vx-muted); font-size: .85rem; }
+  .resume-contact a { color: var(--vx-blue); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .resume-contact a:hover, .resume-contact a:focus-visible { border-bottom-color: var(--vx-blue); }
+
+  /* ─── Download / CTA buttons ─── */
+  .resume-download, .cta-button {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    min-height: 48px; border: 1px solid var(--vx-blue); border-radius: 999px;
+    padding: .8rem 1.4rem; color: var(--vx-blue);
+    font-size: .78rem; font-weight: 700; letter-spacing: .03em; text-decoration: none;
+    transition: transform .2s, background-color .2s, color .2s, box-shadow .2s;
+    white-space: nowrap;
+  }
+  .resume-download svg { width: 1.1rem; height: 1.1rem; }
+  .resume-download:hover, .resume-download:focus-visible,
+  .cta-button:hover, .cta-button:focus-visible {
+    background: var(--vx-blue); color: #fff; box-shadow: var(--vx-shadow-strong); transform: translateY(-2px);
+  }
+  .resume-download:focus-visible, .cta-button:focus-visible { outline: 3px solid var(--vx-pill); outline-offset: 2px; }
+
+  /* ─── Two-column grid ─── */
+  .resume-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) 280px;
+    gap: clamp(2rem, 6vw, 6rem); padding: 4.5rem 0;
+  }
+  .section-heading h2, .aside-block h2, .resume-cta h2 {
+    margin: 0; color: var(--vx-navy); font-family: var(--font-display);
+    font-weight: 600; letter-spacing: -.025em;
+  }
+  .section-heading h2 { max-width: 27rem; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.08; }
+
+  /* ─── Timeline ─── */
+  .timeline { margin-top: 3.5rem; position: relative; }
+  .timeline-line {
+    position: absolute; top: 0; bottom: 0; left: 23px; width: 2px;
+    background: var(--vx-border); border-radius: 2px;
+    transform: scaleY(0); transform-origin: top;
+    transition: transform .3s ease-out;
+  }
+  .timeline-line.is-animating { transform: scaleY(1); }
+
+  .role-card {
+    position: relative; display: grid; grid-template-columns: 48px 1fr;
+    gap: 1rem; padding-bottom: 3rem;
+  }
+  .timeline-marker {
+    position: relative; z-index: 2; display: grid; width: 48px; height: 48px;
+    place-items: center; border: 1px solid var(--vx-border); border-radius: 50%;
+    background: var(--vx-bg); color: var(--vx-blue);
+    font-size: .68rem; font-weight: 700;
+    transition: border-color .25s, box-shadow .25s, color .25s;
+  }
+  .role-card:hover .timeline-marker, .role-card:focus-within .timeline-marker {
+    border-color: var(--vx-blue); box-shadow: 0 0 0 4px var(--vx-pill);
+  }
+  .role-content { padding-bottom: 1rem; }
+  .role-topline { display: flex; justify-content: space-between; gap: 1rem; }
+  .role-topline h3 { margin: 0; color: var(--vx-navy); font-size: 1.15rem; line-height: 1.25; }
+  .company { margin: .35rem 0 0; color: var(--vx-blue); font-size: .82rem; font-weight: 600; }
+  .company span { color: var(--vx-muted); padding-inline: .25rem; }
+  .role-topline time { color: var(--vx-muted); font-size: .75rem; white-space: nowrap; }
+  .role-summary { margin: 1rem 0 0; color: var(--vx-text); line-height: 1.65; }
+  .role-bullets { display: grid; gap: .55rem; margin: 1rem 0 0; padding: 0; list-style: none; color: var(--vx-text); font-size: .9rem; }
+  .role-bullets li { position: relative; padding-left: 1.1rem; }
+  .role-bullets li::before { content: ""; position: absolute; top: .7em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--vx-blue); }
+
+  /* ─── Featured Projects ─── */
+  .featured-projects { margin-top: 1.5rem; border-top: 1px solid var(--vx-border); }
+  .featured-projects summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: .85rem 0; cursor: pointer; color: var(--vx-navy);
+    font-size: .75rem; font-weight: 700; letter-spacing: .06em; list-style: none;
+  }
+  .featured-projects summary::-webkit-details-marker { display: none; }
+  .featured-projects summary::after { content: "+"; color: var(--vx-blue); font-size: 1.3rem; font-weight: 400; }
+  .featured-projects[open] summary::after { content: "−"; }
+  .summary-hint { margin-left: auto; color: var(--vx-muted); font-size: .68rem; font-weight: 500; letter-spacing: 0; }
+  .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; padding: .25rem 0 1rem; }
+
+  /* ─── Project Tile ─── */
+  .project-tile {
+    position: relative; display: block; min-height: 155px; overflow: hidden;
+    border: 1px solid var(--vx-border); border-radius: 12px;
+    padding: 1rem; background: var(--vx-surface); color: inherit; text-decoration: none;
+    transition: transform .22s, border-color .22s, box-shadow .22s;
+  }
+  .tile-glow {
+    position: absolute; inset: 0; z-index: 0; opacity: 0;
+    background: linear-gradient(135deg, rgba(62,140,255,.06), rgba(98,102,243,.04));
+    transition: opacity .25s;
+  }
+  .project-tile:hover, .project-tile:focus-visible {
+    border-color: var(--vx-blue); box-shadow: var(--vx-shadow-strong); transform: translateY(-3px);
+  }
+  .project-tile:hover .tile-glow, .project-tile:focus-visible .tile-glow { opacity: 1; }
+  .project-tile > * { position: relative; z-index: 1; }
+  .project-status { color: var(--vx-blue); font-size: .61rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .project-tile h4 { margin: .55rem 1.2rem .35rem 0; color: var(--vx-navy); font-size: .95rem; line-height: 1.3; }
+  .project-tile p { margin: 0; color: var(--vx-text); font-size: .77rem; line-height: 1.5; }
+  .project-tags { display: block; margin-top: .7rem; color: var(--vx-muted); font-size: .65rem; }
+  .project-arrow { position: absolute; top: .85rem; right: 1rem; color: var(--vx-blue); font-size: 1.1rem; transition: transform .22s; }
+  .project-tile:hover .project-arrow, .project-tile:focus-visible .project-arrow { transform: translate(2px, -2px); }
+
+  /* ─── Aside sidebar ─── */
+  .resume-aside { display: grid; align-content: start; gap: 3rem; }
+  .aside-block { padding-top: 1rem; border-top: 1px solid var(--vx-border); }
+  .aside-block h2 { font-size: 1.45rem; }
+  .skill-search { display: block; margin-top: 1.25rem; }
+  .skill-search input {
+    width: 100%; border: 1px solid var(--vx-border); border-radius: 8px;
+    padding: .65rem .75rem; background: var(--vx-surface); color: var(--vx-navy);
+    font: inherit; font-size: .8rem; outline: none;
+  }
+  .skill-search input:focus { border-color: var(--vx-blue); box-shadow: 0 0 0 3px var(--vx-pill); }
+  .skill-list { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+  .skill-pill {
+    border-radius: 999px; padding: .35rem .65rem; background: var(--vx-pill);
+    color: var(--vx-blue); font-size: .7rem; font-weight: 600;
+    transition: transform .18s, box-shadow .18s, background-color .18s;
+  }
+  .skill-pill:hover { background: var(--vx-blue); color: #fff; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(62,140,255,.22); }
+  .skill-empty { color: var(--vx-muted); font-size: .8rem; }
+  .cert-list { display: grid; gap: .55rem; margin: 1rem 0 0; padding: 0; list-style: none; color: var(--vx-text); font-size: .8rem; line-height: 1.45; }
+  .cert-list li::before { content: "✦"; margin-right: .5rem; color: var(--vx-blue); }
+  .aside-copy { margin: 1rem 0 0; color: var(--vx-text); font-size: .85rem; line-height: 1.55; }
+  .aside-copy strong { color: var(--vx-navy); }
+
+  /* ─── CTA panel ─── */
+  .resume-cta { border-top: 1px solid var(--vx-border); padding: 4rem 0 1rem; }
+  .cta-panel {
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+    border-radius: var(--vx-radius-xl, 38px); padding: 3.5rem 3.5rem;
+    background: linear-gradient(135deg, #3b8ef6 0%, #6263f4 100%);
+    color: #fff; box-shadow: 0 34px 80px rgba(42, 116, 255, .14);
+  }
+  .resume-cta h2 { max-width: 30rem; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.05; color: #fff; }
+  .cta-eyebrow { color: rgba(255,255,255,.75); }
+  .cta-button { background: #fff; color: var(--vx-blue); border-color: #fff; }
+  .cta-button:hover, .cta-button:focus-visible { background: var(--vx-navy); color: #fff; border-color: var(--vx-navy); }
+
+  /* ─── Back-to-top FAB ─── */
+  .back-to-top {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 90;
+    display: grid; place-items: center; width: 48px; height: 48px;
+    border: 1px solid var(--vx-border); border-radius: 50%; cursor: pointer;
+    background: var(--vx-bg); color: var(--vx-blue); box-shadow: var(--vx-shadow, 0 8px 24px rgba(0,0,0,.1));
+    transition: transform .2s, opacity .2s, box-shadow .2s;
+  }
+  .back-to-top:hover { transform: translateY(-3px); box-shadow: var(--vx-shadow-strong); }
+  .back-to-top svg { width: 1.2rem; height: 1.2rem; }
+
+  /* ─── Scroll reveal ─── */
+  [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .55s ease-out, transform .55s ease-out; }
+  [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 800px) {
+    .resume-hero { align-items: flex-start; flex-direction: column; padding-bottom: 3rem; }
+    .resume-download { align-self: flex-start; }
+    .resume-grid { grid-template-columns: 1fr; padding: 3rem 0; }
+    .resume-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .resume-aside .aside-block:last-child { grid-column: 1 / -1; }
+    .cta-panel { flex-direction: column; align-items: flex-start; padding: 2.5rem; }
+  }
+  @media (max-width: 560px) {
+    .resume-page { padding-top: 1.5rem; }
+    .resume-shell { padding-inline: 16px; }
+    .resume-grid { gap: 3.5rem; }
+    .role-card { grid-template-columns: 34px 1fr; gap: .75rem; }
+    .timeline-marker { width: 34px; height: 34px; font-size: .58rem; }
+    .timeline-line { left: 16px; }
+    .role-topline { flex-direction: column; gap: .4rem; }
+    .project-grid, .resume-aside { grid-template-columns: 1fr; }
+    .resume-aside .aside-block:last-child { grid-column: auto; }
+    .cta-panel { padding: 2rem; }
+    .back-to-top { bottom: 1rem; right: 1rem; }
+  }
+
+  /* ─── Reduced motion ─── */
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] { opacity: 1; transform: none; transition: none; }
+    * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+
+<script>
+  // ── Scroll reveal ──
+  const revealEls = document.querySelectorAll<HTMLElement>("[data-reveal]");
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  revealEls.forEach((el) => io.observe(el));
+
+  // ── Timeline progress line ──
+  const timeline = document.getElementById("timeline");
+  const timelineLine = timeline?.querySelector<HTMLElement>(".timeline-line");
+  if (timelineLine) {
+    const tlObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          timelineLine.classList.add("is-animating");
+          tlObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    tlObserver.observe(timelineLine);
+  }
+
+  // ── Skill filter ──
+  const filter = document.querySelector<HTMLInputElement>("#skill-filter");
+  const pills = [...document.querySelectorAll<HTMLElement>(".skill-pill")];
+  const empty = document.querySelector<HTMLElement>("#skill-empty");
+  filter?.addEventListener("input", () => {
+    const query = filter.value.trim().toLowerCase();
+    let visible = 0;
+    pills.forEach((pill) => {
+      const matches = !query || pill.dataset.skill?.includes(query);
+      pill.hidden = !matches;
+      if (matches) visible += 1;
+    });
+    if (empty) empty.hidden = visible > 0;
+  });
+
+  // ── Back-to-top ──
+  const btt = document.getElementById("back-to-top");
+  if (btt) {
+    const bttObserver = new IntersectionObserver(
+      (entries) => { btt.hidden = !entries[0].isIntersecting; },
+      { threshold: 0.5 },
+    );
+    // Observe the hero — once it's scrolled past, show the button
+    bttObserver.observe(document.querySelector(".resume-hero") ?? document.body);
+    btt.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
+</script>
